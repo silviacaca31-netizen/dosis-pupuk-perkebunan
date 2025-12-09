@@ -1,0 +1,179 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Rekomendasi Dosis Pupuk - Tanaman Perkebunan</title>
+
+<style>
+    body {
+        font-family: "Poppins", sans-serif;
+        background: linear-gradient(to bottom, #e8f5e9, #c8e6c9);
+        margin: 0;
+        padding: 0;
+        color: #2e4600;
+    }
+
+    .header {
+        background: #558b2f;
+        padding: 25px;
+        color: white;
+        text-align: center;
+        font-size: 28px;
+        font-weight: bold;
+    }
+
+    .container {
+        max-width: 550px;
+        margin: 40px auto;
+        background: white;
+        padding: 25px;
+        border-radius: 15px;
+        box-shadow: 0 6px 20px rgba(0,0,0,0.1);
+        border-left: 8px solid #558b2f;
+    }
+
+    select, button {
+        width: 100%;
+        padding: 12px;
+        margin-top: 15px;
+        border-radius: 10px;
+        border: 2px solid #aed581;
+        background: #f1f8e9;
+        font-size: 16px;
+    }
+
+    button {
+        background: #558b2f;
+        color: white;
+        font-weight: bold;
+        cursor: pointer;
+    }
+
+    button:hover {
+        background: #33691e;
+    }
+
+    .result {
+        margin-top: 25px;
+        background: #f1f8e9;
+        padding: 15px;
+        border-radius: 12px;
+        border: 2px solid #c5e1a5;
+        animation: fadeIn 0.5s ease;
+    }
+
+    @keyframes fadeIn { from {opacity: 0;} to {opacity: 1;} }
+
+    .icon {
+        width: 80px;
+        display: block;
+        margin: 0 auto 15px;
+    }
+</style>
+
+</head>
+<body>
+
+<div class="header">🌿 Rekomendasi Pupuk Tanaman Perkebunan 🌿</div>
+
+<div class="container">
+    <img src="https://cdn-icons-png.flaticon.com/512/7664/7664067.png" class="icon">
+
+    <label>Pilih Jenis Tanaman Perkebunan</label>
+    <select id="tanaman">
+        <option value="">-- Pilih Komoditas --</option>
+        <option value="kelapa">🌴 Kelapa</option>
+        <option value="coklat">🍫 Kakao / Coklat</option>
+        <option value="karet">🌳 Karet</option>
+        <option value="sawit">🌿 Kelapa Sawit</option>
+        <option value="cengkeh">🍃 Cengkeh</option>
+        <option value="pala">🌰 Pala</option>
+    </select>
+
+    <button onclick="rekomendasiPupuk()">Cari Rekomendasi</button>
+
+    <div id="hasil" class="result" style="display:none;"></div>
+</div>
+
+
+<script>
+function rekomendasiPupuk() {
+    const tanaman = document.getElementById("tanaman").value;
+    const hasil = document.getElementById("hasil");
+
+    let teks = "";
+
+    if (tanaman === "kelapa") {
+        teks = `
+            <b>🌴 Kelapa</b><br><br>
+            • Urea: <b>0,5 – 0,8 kg/pohon</b><br>
+            • SP-36: <b>0,5 kg/pohon</b><br>
+            • KCl: <b>0,5 – 1 kg/pohon</b><br>
+            • Frekuensi: 2× per tahun
+        `;
+    }
+
+    else if (tanaman === "coklat") {
+        teks = `
+            <b>🍫 Kakao / Coklat</b><br><br>
+            • Urea: <b>250–300 g/pohon</b><br>
+            • SP-36: <b>250 g/pohon</b><br>
+            • KCl: <b>250–300 g/pohon</b><br>
+            • Frekuensi: 2–3× per tahun
+        `;
+    }
+
+    else if (tanaman === "karet") {
+        teks = `
+            <b>🌳 Karet</b><br><br>
+            • NPK: <b>400–500 g/pohon</b><br>
+            • Kieserite: <b>150 g/pohon</b><br>
+            • Frekuensi: 1–2× per tahun
+        `;
+    }
+
+    else if (tanaman === "sawit") {
+        teks = `
+            <b>🌿 Kelapa Sawit</b><br><br>
+            • Urea: <b>1–2 kg/pohon</b><br>
+            • SP-36: <b>0,5–1 kg/pohon</b><br>
+            • KCl: <b>1–2 kg/pohon</b><br>
+            • Kieserite: <b>0,5 kg/pohon</b><br>
+            • Frekuensi: 2× per tahun
+        `;
+    }
+
+    else if (tanaman === "cengkeh") {
+        teks = `
+            <b>🍃 Cengkeh</b><br><br>
+            • Urea: <b>200–300 g/pohon</b><br>
+            • SP-36: <b>150–200 g/pohon</b><br>
+            • KCl: <b>200–250 g/pohon</b><br>
+            • Kompos: <b>10–15 kg/pohon</b><br>
+            • Frekuensi: 2× per tahun
+        `;
+    }
+
+    else if (tanaman === "pala") {
+        teks = `
+            <b>🌰 Pala</b><br><br>
+            • Urea: <b>150–250 g/pohon</b><br>
+            • SP-36: <b>200 g/pohon</b><br>
+            • KCl: <b>200–300 g/pohon</b><br>
+            • Pupuk kandang: <b>10 kg/pohon</b><br>
+            • Frekuensi: 2× per tahun
+        `;
+    }
+
+    else {
+        teks = "⚠️ Silakan pilih jenis tanaman terlebih dahulu.";
+    }
+
+    hasil.style.display = "block";
+    hasil.innerHTML = teks;
+}
+</script>
+
+</body>
+</html>
